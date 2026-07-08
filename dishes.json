@@ -1,10 +1,772 @@
 [
-  { "id": "bibimbap",        "name_ko": "비빔밥",       "dish_en": "Korean bibimbap with assorted seasoned vegetables, gochujang and a fried egg", "vessel": "stone bowl (dolsot)" },
-  { "id": "kimchi-jjigae",   "name_ko": "김치찌개",     "dish_en": "Korean kimchi stew (kimchi-jjigae) with pork and tofu, bubbling",              "vessel": "black earthenware pot (ttukbaegi)" },
-  { "id": "bulgogi",         "name_ko": "불고기",       "dish_en": "Korean bulgogi, thin-sliced marinated beef with onions and scallions",         "vessel": "cast iron plate" },
-  { "id": "gimbap",          "name_ko": "김밥",         "dish_en": "Korean gimbap rice rolls, sliced, colorful fillings visible",                  "vessel": "white ceramic plate" },
-  { "id": "tteokbokki",      "name_ko": "떡볶이",       "dish_en": "Korean tteokbokki, chewy rice cakes in glossy red gochujang sauce",            "vessel": "shallow white bowl" },
-  { "id": "samgyetang",      "name_ko": "삼계탕",       "dish_en": "Korean samgyetang, whole young chicken ginseng soup with jujube",              "vessel": "earthenware pot (ttukbaegi)" },
-  { "id": "japchae",         "name_ko": "잡채",         "dish_en": "Korean japchae, glass noodles stir-fried with vegetables and beef",            "vessel": "wide white ceramic bowl" },
-  { "id": "sundubu-jjigae",  "name_ko": "순두부찌개",   "dish_en": "Korean sundubu-jjigae, soft tofu stew with egg, bubbling and spicy red",       "vessel": "black earthenware pot (ttukbaegi)" }
+  {
+    "pk": 1,
+    "id": "doenjang-jjigae",
+    "name_ko": "된장찌개",
+    "dish_en": "Doenjang-jjigae, Korean soybean paste stew with tofu, zucchini and clams, bubbling",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 2,
+    "id": "kimchi-jjigae",
+    "name_ko": "김치찌개",
+    "dish_en": "Kimchi-jjigae, Korean kimchi stew with pork and tofu, bubbling red broth",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 3,
+    "id": "bibimbap",
+    "name_ko": "비빔밥",
+    "dish_en": "Bibimbap, Korean mixed rice topped with assorted seasoned vegetables, gochujang and a fried egg",
+    "vessel": "polished brass bowl (yugi)"
+  },
+  {
+    "pk": 4,
+    "id": "bulgogi",
+    "name_ko": "불고기",
+    "dish_en": "Bulgogi, Korean thin-sliced marinated beef stir-fried with onions and scallions",
+    "vessel": "black cast-iron plate"
+  },
+  {
+    "pk": 5,
+    "id": "samgyeopsal",
+    "name_ko": "삼겹살",
+    "dish_en": "Samgyeopsal, thick slices of Korean pork belly grilling, golden and sizzling",
+    "vessel": "round cast-iron grill pan"
+  },
+  {
+    "pk": 6,
+    "id": "tteokbokki",
+    "name_ko": "떡볶이",
+    "dish_en": "Tteokbokki, chewy Korean rice cakes and fish cakes in glossy red gochujang sauce",
+    "vessel": "shallow stainless steel plate"
+  },
+  {
+    "pk": 7,
+    "id": "gimbap",
+    "name_ko": "김밥",
+    "dish_en": "Gimbap, Korean seaweed rice rolls sliced to show colorful fillings",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 8,
+    "id": "japchae",
+    "name_ko": "잡채",
+    "dish_en": "Japchae, Korean glass noodles stir-fried with vegetables, beef and sesame",
+    "vessel": "wide white ceramic bowl"
+  },
+  {
+    "pk": 9,
+    "id": "sundubu-jjigae",
+    "name_ko": "순두부찌개",
+    "dish_en": "Sundubu-jjigae, Korean soft tofu stew with egg, spicy red and bubbling",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 10,
+    "id": "mul-naengmyeon",
+    "name_ko": "물냉면",
+    "dish_en": "Mul-naengmyeon, Korean cold buckwheat noodles in icy clear beef broth with pear, cucumber and boiled egg",
+    "vessel": "large stainless steel bowl"
+  },
+  {
+    "pk": 11,
+    "id": "gochujang-jjigae",
+    "name_ko": "고추장찌개",
+    "dish_en": "Gochujang-jjigae, Korean red chili paste stew with pork, potato and zucchini, bubbling",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 12,
+    "id": "so-galbitang",
+    "name_ko": "소갈비탕",
+    "dish_en": "Galbitang, Korean beef short rib soup in clear broth with glass noodles and scallions",
+    "vessel": "white porcelain bowl"
+  },
+  {
+    "pk": 13,
+    "id": "dak-hanmari",
+    "name_ko": "닭한마리",
+    "dish_en": "Dak-hanmari, Korean whole chicken hot pot with potatoes, rice cakes and scallions in clear broth",
+    "vessel": "wide shallow stainless steel pot"
+  },
+  {
+    "pk": 14,
+    "id": "malatang",
+    "name_ko": "마라탕",
+    "dish_en": "Malatang, spicy Sichuan-style numbing soup with vegetables, meat, fish cakes and glass noodles",
+    "vessel": "deep ceramic bowl"
+  },
+  {
+    "pk": 15,
+    "id": "tteok-manduguk",
+    "name_ko": "떡만두국",
+    "dish_en": "Tteok-manduguk, Korean rice cake and dumpling soup in clear beef broth with egg garnish",
+    "vessel": "white porcelain bowl"
+  },
+  {
+    "pk": 16,
+    "id": "kongguksu",
+    "name_ko": "콩국수",
+    "dish_en": "Kongguksu, Korean chilled noodles in thick creamy soy milk broth topped with cucumber and sesame seeds",
+    "vessel": "large stainless steel bowl"
+  },
+  {
+    "pk": 17,
+    "id": "haejangguk",
+    "name_ko": "해장국",
+    "dish_en": "Haejangguk, Korean hearty hangover soup with beef, bean sprouts and cabbage in rich broth",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 18,
+    "id": "dakgangjeong",
+    "name_ko": "닭강정",
+    "dish_en": "Dakgangjeong, Korean sweet and crispy glazed fried chicken bites with peanuts and sesame",
+    "vessel": "parchment-lined basket"
+  },
+  {
+    "pk": 19,
+    "id": "jjukkumi-bokkeum",
+    "name_ko": "쭈꾸미볶음",
+    "dish_en": "Jjukkumi-bokkeum, Korean spicy stir-fried baby octopus in fiery red gochujang sauce",
+    "vessel": "black cast-iron plate"
+  },
+  {
+    "pk": 20,
+    "id": "daege-jjim",
+    "name_ko": "대게찜",
+    "dish_en": "Daege-jjim, Korean steamed snow crab with legs neatly arranged, bright orange shell",
+    "vessel": "large round stainless steel platter"
+  },
+  {
+    "pk": 21,
+    "id": "ganjang-gejang",
+    "name_ko": "간장게장",
+    "dish_en": "Ganjang-gejang, Korean raw crab marinated in soy sauce, halved to show roe",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 22,
+    "id": "yangnyeom-gejang",
+    "name_ko": "양념게장",
+    "dish_en": "Yangnyeom-gejang, Korean raw crab in spicy red chili marinade with sesame seeds",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 23,
+    "id": "gul-gukbap",
+    "name_ko": "굴국밥",
+    "dish_en": "Gul-gukbap, Korean oyster and rice soup with bean sprouts and seaweed in milky broth",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 24,
+    "id": "honghap-tang",
+    "name_ko": "홍합탕",
+    "dish_en": "Honghap-tang, Korean mussel soup, open mussels piled in clear spicy broth with scallions",
+    "vessel": "wide shallow stainless steel pot"
+  },
+  {
+    "pk": 25,
+    "id": "bajirak-kalguksu",
+    "name_ko": "바지락칼국수",
+    "dish_en": "Bajirak-kalguksu, Korean knife-cut noodle soup with clams and zucchini in clear broth",
+    "vessel": "wide ceramic bowl"
+  },
+  {
+    "pk": 26,
+    "id": "jangeo-gui",
+    "name_ko": "장어구이",
+    "dish_en": "Jangeo-gui, Korean grilled freshwater eel glazed with sweet soy sauce, charred edges",
+    "vessel": "rectangular ceramic plate"
+  },
+  {
+    "pk": 27,
+    "id": "maeuntang",
+    "name_ko": "매운탕",
+    "dish_en": "Maeuntang, Korean spicy fish stew with fish chunks, radish, crown daisy and tofu in red broth",
+    "vessel": "wide shallow stainless steel pot"
+  },
+  {
+    "pk": 28,
+    "id": "agujjim",
+    "name_ko": "아구찜",
+    "dish_en": "Agujjim, Korean braised spicy monkfish piled with soybean sprouts in red chili sauce",
+    "vessel": "large oval platter"
+  },
+  {
+    "pk": 29,
+    "id": "bogeo-tang",
+    "name_ko": "복어탕",
+    "dish_en": "Bogeo-tang, Korean pufferfish soup in clear broth with bean sprouts and dropwort",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 30,
+    "id": "altang",
+    "name_ko": "알탕",
+    "dish_en": "Altang, Korean spicy fish roe stew with pollack roe sacs, tofu and crown daisy in red broth",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 31,
+    "id": "dongtae-jjigae",
+    "name_ko": "동태찌개",
+    "dish_en": "Dongtae-jjigae, Korean frozen pollack stew with radish, tofu and chili in spicy red broth",
+    "vessel": "wide shallow stainless steel pot"
+  },
+  {
+    "pk": 32,
+    "id": "bugeo-guk",
+    "name_ko": "북엇국",
+    "dish_en": "Bugeo-guk, Korean dried pollack soup in milky broth with egg, tofu and scallions",
+    "vessel": "white porcelain bowl"
+  },
+  {
+    "pk": 33,
+    "id": "myeolchi-guksu",
+    "name_ko": "멸치국수",
+    "dish_en": "Myeolchi-guksu, Korean thin wheat noodles in clear anchovy broth with scallions and seaweed flakes",
+    "vessel": "white ceramic bowl"
+  },
+  {
+    "pk": 34,
+    "id": "janchi-guksu",
+    "name_ko": "잔치국수",
+    "dish_en": "Janchi-guksu, Korean banquet noodles in anchovy broth topped with egg strips, zucchini and gim",
+    "vessel": "white ceramic bowl"
+  },
+  {
+    "pk": 35,
+    "id": "bibim-guksu",
+    "name_ko": "비빔국수",
+    "dish_en": "Bibim-guksu, Korean cold noodles mixed in spicy sweet gochujang sauce with cucumber and boiled egg",
+    "vessel": "stainless steel bowl"
+  },
+  {
+    "pk": 36,
+    "id": "makguksu",
+    "name_ko": "막국수",
+    "dish_en": "Makguksu, Korean buckwheat noodles in chilled tangy broth with cucumber, kimchi and sesame",
+    "vessel": "stainless steel bowl"
+  },
+  {
+    "pk": 37,
+    "id": "jjolmyeon",
+    "name_ko": "쫄면",
+    "dish_en": "Jjolmyeon, Korean extra-chewy noodles in spicy gochujang sauce with bean sprouts, cucumber and cabbage",
+    "vessel": "melamine bowl"
+  },
+  {
+    "pk": 38,
+    "id": "udon",
+    "name_ko": "우동",
+    "dish_en": "Korean-style udon, thick wheat noodles in clear dashi broth with fish cake and scallions",
+    "vessel": "deep ceramic bowl"
+  },
+  {
+    "pk": 39,
+    "id": "yubu-udon",
+    "name_ko": "유부우동",
+    "dish_en": "Yubu udon, thick noodles in clear broth topped with sweet fried tofu slices and scallions",
+    "vessel": "deep ceramic bowl"
+  },
+  {
+    "pk": 40,
+    "id": "saeu-twigim-udon",
+    "name_ko": "새우튀김우동",
+    "dish_en": "Shrimp tempura udon, thick noodles in clear broth topped with a crispy whole shrimp tempura",
+    "vessel": "deep ceramic bowl"
+  },
+  {
+    "pk": 41,
+    "id": "saeu-twigim",
+    "name_ko": "새우튀김",
+    "dish_en": "Saeu-twigim, Korean crispy fried whole shrimp tempura with golden batter, tails up",
+    "vessel": "parchment-lined basket"
+  },
+  {
+    "pk": 42,
+    "id": "gamja-jeon",
+    "name_ko": "감자전",
+    "dish_en": "Gamja-jeon, Korean potato pancake, golden and crispy edges, served with dipping sauce",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 43,
+    "id": "nokdu-jeon",
+    "name_ko": "녹두전",
+    "dish_en": "Nokdu-jeon (bindaetteok), Korean mung bean pancake with vegetables, golden crispy",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 44,
+    "id": "donggeurangttaeng",
+    "name_ko": "동그랑땡",
+    "dish_en": "Donggeurangttaeng, Korean round meat and tofu patties pan-fried in egg batter, golden",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 45,
+    "id": "yukjeon",
+    "name_ko": "육전",
+    "dish_en": "Yukjeon, Korean thin beef slices pan-fried in golden egg batter, neatly arranged",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 46,
+    "id": "saengseon-jeon",
+    "name_ko": "생선전",
+    "dish_en": "Saengseon-jeon, Korean white fish fillet pancakes pan-fried in golden egg batter",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 47,
+    "id": "dubu-kimchi",
+    "name_ko": "두부김치",
+    "dish_en": "Dubu-kimchi, warm sliced Korean tofu arranged around stir-fried kimchi with pork",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 48,
+    "id": "dubu-jorim",
+    "name_ko": "두부조림",
+    "dish_en": "Dubu-jorim, Korean braised tofu slices in spicy soy chili sauce with scallions and sesame",
+    "vessel": "shallow ceramic dish"
+  },
+  {
+    "pk": 49,
+    "id": "kongnamul-gukbap",
+    "name_ko": "콩나물국밥",
+    "dish_en": "Kongnamul-gukbap, Korean bean sprout and rice soup in clear broth with egg and dried shrimp",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 50,
+    "id": "yukgaejang",
+    "name_ko": "육개장",
+    "dish_en": "Yukgaejang, Korean spicy shredded beef soup with fernbrake, bean sprouts and scallions in red broth",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 51,
+    "id": "dakgaejang",
+    "name_ko": "닭개장",
+    "dish_en": "Dakgaejang, Korean spicy shredded chicken soup with vegetables and scallions in red broth",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 52,
+    "id": "galbi-guksu",
+    "name_ko": "갈비국수",
+    "dish_en": "Galbi-guksu, Korean noodle soup topped with braised beef short ribs and scallions",
+    "vessel": "deep ceramic bowl"
+  },
+  {
+    "pk": 53,
+    "id": "doganitang",
+    "name_ko": "도가니탕",
+    "dish_en": "Doganitang, Korean ox knee cartilage soup in rich milky bone broth with scallions",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 54,
+    "id": "kkori-gomtang",
+    "name_ko": "꼬리곰탕",
+    "dish_en": "Kkori-gomtang, Korean oxtail soup, tender oxtail pieces in milky bone broth with scallions",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 55,
+    "id": "suyuk",
+    "name_ko": "수육",
+    "dish_en": "Suyuk, Korean boiled pork slices neatly fanned out, served with salted shrimp and kimchi",
+    "vessel": "round white platter"
+  },
+  {
+    "pk": 56,
+    "id": "dwaeji-gukbap",
+    "name_ko": "돼지국밥",
+    "dish_en": "Dwaeji-gukbap, Korean pork and rice soup in milky broth topped with scallions and chili",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 57,
+    "id": "sundae-gukbap",
+    "name_ko": "순대국밥",
+    "dish_en": "Sundae-gukbap, Korean blood sausage and rice soup in milky pork broth with scallions and perilla",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 58,
+    "id": "naejang-tang",
+    "name_ko": "내장탕",
+    "dish_en": "Naejang-tang, Korean beef offal soup with tripe in spicy red broth with vegetables",
+    "vessel": "black earthenware pot (ttukbaegi)"
+  },
+  {
+    "pk": 59,
+    "id": "gopchang-gui",
+    "name_ko": "곱창구이",
+    "dish_en": "Gopchang-gui, Korean grilled beef small intestines, charred golden pieces sizzling",
+    "vessel": "round cast-iron grill pan"
+  },
+  {
+    "pk": 60,
+    "id": "makchang-gui",
+    "name_ko": "막창구이",
+    "dish_en": "Makchang-gui, Korean grilled pork intestines, crispy charred pieces sizzling",
+    "vessel": "round cast-iron grill pan"
+  },
+  {
+    "pk": 61,
+    "id": "daechang-gui",
+    "name_ko": "대창구이",
+    "dish_en": "Daechang-gui, Korean grilled beef large intestines, glossy golden charred pieces",
+    "vessel": "round cast-iron grill pan"
+  },
+  {
+    "pk": 62,
+    "id": "gopchang-jeongol",
+    "name_ko": "곱창전골",
+    "dish_en": "Gopchang-jeongol, Korean beef intestine hot pot with vegetables, mushrooms and glass noodles in spicy red broth",
+    "vessel": "wide shallow stainless steel pot"
+  },
+  {
+    "pk": 63,
+    "id": "buldak",
+    "name_ko": "불닭",
+    "dish_en": "Buldak, Korean fire chicken, extremely spicy grilled chicken pieces in fiery red sauce topped with melted cheese",
+    "vessel": "black cast-iron plate"
+  },
+  {
+    "pk": 64,
+    "id": "jjimdak",
+    "name_ko": "찜닭",
+    "dish_en": "Jjimdak, Korean braised chicken with glass noodles, potatoes and carrots in dark soy sauce",
+    "vessel": "large shallow platter"
+  },
+  {
+    "pk": 65,
+    "id": "ganjang-jjimdak",
+    "name_ko": "간장찜닭",
+    "dish_en": "Ganjang-jjimdak, Korean soy-braised chicken with glass noodles and vegetables, glossy dark sauce",
+    "vessel": "large shallow platter"
+  },
+  {
+    "pk": 66,
+    "id": "dakbokkeumtang",
+    "name_ko": "닭볶음탕",
+    "dish_en": "Dakbokkeumtang, Korean spicy braised chicken stew with potatoes and carrots in red gochujang broth",
+    "vessel": "wide shallow stainless steel pot"
+  },
+  {
+    "pk": 67,
+    "id": "baeksuk",
+    "name_ko": "백숙",
+    "dish_en": "Baeksuk, Korean whole chicken simmered in clear broth with garlic, jujube and glutinous rice",
+    "vessel": "wide shallow stainless steel pot"
+  },
+  {
+    "pk": 68,
+    "id": "hunje-ori",
+    "name_ko": "훈제오리",
+    "dish_en": "Hunje-ori, Korean smoked duck breast slices fanned out, rosy pink with golden skin",
+    "vessel": "round white platter"
+  },
+  {
+    "pk": 69,
+    "id": "ori-bulgogi",
+    "name_ko": "오리불고기",
+    "dish_en": "Ori-bulgogi, Korean spicy marinated duck stir-fried with onions, scallions and perilla leaves",
+    "vessel": "black cast-iron plate"
+  },
+  {
+    "pk": 70,
+    "id": "boribap",
+    "name_ko": "보리밥",
+    "dish_en": "Boribap, Korean barley rice topped with assorted seasoned vegetables and gochujang for mixing",
+    "vessel": "polished brass bowl (yugi)"
+  },
+  {
+    "pk": 71,
+    "id": "dolsot-bibimbap",
+    "name_ko": "돌솥비빔밥",
+    "dish_en": "Dolsot-bibimbap, sizzling Korean stone pot bibimbap with seasoned vegetables, fried egg and gochujang, crispy rice edges",
+    "vessel": "hot stone pot (dolsot)"
+  },
+  {
+    "pk": 72,
+    "id": "namul-bibimbap",
+    "name_ko": "나물비빔밥",
+    "dish_en": "Namul-bibimbap, Korean bibimbap topped with assorted seasoned wild greens and gochujang",
+    "vessel": "polished brass bowl (yugi)"
+  },
+  {
+    "pk": 73,
+    "id": "chamchi-gimbap",
+    "name_ko": "참치김밥",
+    "dish_en": "Chamchi-gimbap, Korean tuna mayo seaweed rice rolls sliced to show creamy tuna filling",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 74,
+    "id": "bulgogi-gimbap",
+    "name_ko": "불고기김밥",
+    "dish_en": "Bulgogi-gimbap, Korean seaweed rice rolls filled with sweet marinated beef bulgogi, sliced",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 75,
+    "id": "kkoma-gimbap",
+    "name_ko": "꼬마김밥",
+    "dish_en": "Kkoma-gimbap, mini Korean seaweed rice rolls, bite-sized thin rolls neatly stacked",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 76,
+    "id": "chungmu-gimbap",
+    "name_ko": "충무김밥",
+    "dish_en": "Chungmu-gimbap, plain Korean rice rolls served with spicy squid salad and cubed radish kimchi on the side",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 77,
+    "id": "gogi-mandu",
+    "name_ko": "고기만두",
+    "dish_en": "Gogi-mandu, Korean steamed meat dumplings, plump with pleated tops, steam rising",
+    "vessel": "bamboo steamer"
+  },
+  {
+    "pk": 78,
+    "id": "kimchi-mandu",
+    "name_ko": "김치만두",
+    "dish_en": "Kimchi-mandu, Korean steamed kimchi dumplings with slightly translucent skin showing red filling",
+    "vessel": "bamboo steamer"
+  },
+  {
+    "pk": 79,
+    "id": "gun-mandu",
+    "name_ko": "군만두",
+    "dish_en": "Gun-mandu, Korean pan-fried dumplings with golden crispy bottoms, arranged in a circle",
+    "vessel": "white ceramic plate"
+  },
+  {
+    "pk": 80,
+    "id": "jjin-mandu",
+    "name_ko": "찐만두",
+    "dish_en": "Jjin-mandu, Korean steamed dumplings, plump and glossy with pleated tops",
+    "vessel": "bamboo steamer"
+  },
+  {
+    "pk": 81,
+    "id": "mul-mandu",
+    "name_ko": "물만두",
+    "dish_en": "Mul-mandu, Korean boiled dumplings with thin translucent skin, glistening",
+    "vessel": "shallow white bowl"
+  },
+  {
+    "pk": 82,
+    "id": "eomuk-tang",
+    "name_ko": "어묵탕",
+    "dish_en": "Eomuk-tang, Korean fish cake soup with skewered fish cakes, radish and scallions in clear broth",
+    "vessel": "wide shallow stainless steel pot"
+  },
+  {
+    "pk": 83,
+    "id": "eomuk-kkochi",
+    "name_ko": "어묵꼬치",
+    "dish_en": "Eomuk-kkochi, Korean fish cake skewers folded on wooden sticks in hot clear broth",
+    "vessel": "tall paper cup with broth"
+  },
+  {
+    "pk": 84,
+    "id": "twigim",
+    "name_ko": "튀김",
+    "dish_en": "Twigim, assorted Korean fritters — sweet potato, squid, dumpling and vegetables in crispy golden batter",
+    "vessel": "parchment-lined tray"
+  },
+  {
+    "pk": 85,
+    "id": "kimmari",
+    "name_ko": "김말이",
+    "dish_en": "Kimmari, Korean fried seaweed rolls stuffed with glass noodles, crispy golden batter, sliced diagonally",
+    "vessel": "parchment-lined tray"
+  },
+  {
+    "pk": 86,
+    "id": "rabokki",
+    "name_ko": "라볶이",
+    "dish_en": "Rabokki, Korean tteokbokki with ramen noodles, rice cakes and fish cakes in red gochujang sauce",
+    "vessel": "shallow stainless steel pot"
+  },
+  {
+    "pk": 87,
+    "id": "cheese-tteokbokki",
+    "name_ko": "치즈떡볶이",
+    "dish_en": "Cheese tteokbokki, Korean spicy rice cakes in red sauce covered with stretchy melted mozzarella",
+    "vessel": "shallow stainless steel plate"
+  },
+  {
+    "pk": 88,
+    "id": "rose-tteokbokki",
+    "name_ko": "로제떡볶이",
+    "dish_en": "Rose tteokbokki, Korean rice cakes in creamy pink rosé gochujang cream sauce with sausage and bacon",
+    "vessel": "shallow white bowl"
+  },
+  {
+    "pk": 89,
+    "id": "mala-tteokbokki",
+    "name_ko": "마라떡볶이",
+    "dish_en": "Mala tteokbokki, Korean rice cakes in numbing spicy mala chili oil sauce with peanuts and scallions",
+    "vessel": "shallow stainless steel plate"
+  },
+  {
+    "pk": 90,
+    "id": "gamja-twigim",
+    "name_ko": "감자튀김",
+    "dish_en": "Crispy golden french fries with a light sprinkle of salt",
+    "vessel": "parchment-lined basket"
+  },
+  {
+    "pk": 91,
+    "id": "hotdog",
+    "name_ko": "핫도그",
+    "dish_en": "Korean corn dog on a stick, crispy golden batter coated with sugar, drizzled with ketchup and mustard",
+    "vessel": "parchment paper wrap"
+  },
+  {
+    "pk": 92,
+    "id": "sotteok-sotteok",
+    "name_ko": "소떡소떡",
+    "dish_en": "Sotteok-sotteok, Korean street food skewer of alternating rice cakes and mini sausages glazed with sweet spicy sauce",
+    "vessel": "wooden skewer on parchment paper"
+  },
+  {
+    "pk": 93,
+    "id": "hotteok",
+    "name_ko": "호떡",
+    "dish_en": "Hotteok, Korean sweet pancake filled with melted brown sugar syrup and nuts, golden crispy",
+    "vessel": "folded paper sleeve"
+  },
+  {
+    "pk": 94,
+    "id": "bungeoppang",
+    "name_ko": "붕어빵",
+    "dish_en": "Bungeoppang, Korean fish-shaped pastry filled with sweet red bean paste, golden brown",
+    "vessel": "paper bag, fish tails peeking out"
+  },
+  {
+    "pk": 95,
+    "id": "gyeranppang",
+    "name_ko": "계란빵",
+    "dish_en": "Gyeranppang, Korean egg bread, oval sweet bread topped with a whole baked egg",
+    "vessel": "paper tray"
+  },
+  {
+    "pk": 96,
+    "id": "kkwabaegi",
+    "name_ko": "꽈배기",
+    "dish_en": "Kkwabaegi, Korean twisted doughnuts coated in sugar, golden brown",
+    "vessel": "parchment-lined tray"
+  },
+  {
+    "pk": 97,
+    "id": "chapssal-donut",
+    "name_ko": "찹쌀도넛",
+    "dish_en": "Chapssal donuts, Korean glutinous rice doughnuts coated in sugar, round and golden",
+    "vessel": "parchment-lined tray"
+  },
+  {
+    "pk": 98,
+    "id": "patbingsu",
+    "name_ko": "팥빙수",
+    "dish_en": "Patbingsu, Korean shaved ice dessert topped with sweet red beans, rice cakes and injeolmi powder",
+    "vessel": "glass bowl"
+  },
+  {
+    "pk": 99,
+    "id": "injeolmi",
+    "name_ko": "인절미",
+    "dish_en": "Injeolmi, Korean soft rice cakes generously coated in roasted soybean powder, neatly arranged",
+    "vessel": "wooden plate"
+  },
+  {
+    "pk": 100,
+    "id": "yakgwa",
+    "name_ko": "약과",
+    "dish_en": "Yakgwa, Korean traditional honey pastry cookies, flower-shaped, glossy and deep golden",
+    "vessel": "small ceramic plate"
+  },
+  {
+    "pk": 101,
+    "id": "sikhye",
+    "name_ko": "식혜",
+    "dish_en": "Sikhye, Korean sweet rice punch, amber liquid with floating rice grains and jujube slices",
+    "vessel": "small polished brass bowl"
+  },
+  {
+    "pk": 102,
+    "id": "sujeonggwa",
+    "name_ko": "수정과",
+    "dish_en": "Sujeonggwa, Korean cinnamon persimmon punch, deep amber liquid with dried persimmon and pine nuts",
+    "vessel": "small polished brass bowl"
+  },
+  {
+    "pk": 103,
+    "id": "makgeolli",
+    "name_ko": "막걸리",
+    "dish_en": "Makgeolli, Korean milky white unfiltered rice wine",
+    "vessel": "golden brass bowl (makgeolli cup)"
+  },
+  {
+    "pk": 104,
+    "id": "padak",
+    "name_ko": "파닭",
+    "dish_en": "Padak, Korean fried chicken generously topped with fresh shredded scallions and mustard sauce",
+    "vessel": "round white platter"
+  },
+  {
+    "pk": 105,
+    "id": "yangnyeom-chicken",
+    "name_ko": "양념치킨",
+    "dish_en": "Yangnyeom chicken, Korean fried chicken glazed in glossy sweet and spicy red sauce with sesame seeds",
+    "vessel": "round white platter"
+  },
+  {
+    "pk": 106,
+    "id": "ganjang-chicken",
+    "name_ko": "간장치킨",
+    "dish_en": "Ganjang chicken, Korean fried chicken glazed in glossy soy garlic sauce",
+    "vessel": "round white platter"
+  },
+  {
+    "pk": 107,
+    "id": "honey-butter-chicken",
+    "name_ko": "허니버터치킨",
+    "dish_en": "Honey butter chicken, Korean fried chicken coated in sweet honey butter glaze with almond slices",
+    "vessel": "round white platter"
+  },
+  {
+    "pk": 108,
+    "id": "cheese-ball",
+    "name_ko": "치즈볼",
+    "dish_en": "Korean cheese balls, fried dough balls with stretchy mozzarella centers, dusted with sugar",
+    "vessel": "parchment-lined basket"
+  },
+  {
+    "pk": 109,
+    "id": "corn-cheese",
+    "name_ko": "콘치즈",
+    "dish_en": "Corn cheese, Korean sweet corn baked with mayo and topped with bubbling melted mozzarella",
+    "vessel": "small cast-iron skillet"
+  },
+  {
+    "pk": 110,
+    "id": "gyeran-mari",
+    "name_ko": "계란말이",
+    "dish_en": "Gyeran-mari, Korean rolled omelette with carrots and scallions, sliced to show spiral layers",
+    "vessel": "white ceramic plate"
+  }
 ]
