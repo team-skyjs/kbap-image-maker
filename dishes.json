@@ -1,0 +1,10 @@
+[
+  { "id": "bibimbap",        "name_ko": "비빔밥",       "dish_en": "Korean bibimbap with assorted seasoned vegetables, gochujang and a fried egg", "vessel": "stone bowl (dolsot)" },
+  { "id": "kimchi-jjigae",   "name_ko": "김치찌개",     "dish_en": "Korean kimchi stew (kimchi-jjigae) with pork and tofu, bubbling",              "vessel": "black earthenware pot (ttukbaegi)" },
+  { "id": "bulgogi",         "name_ko": "불고기",       "dish_en": "Korean bulgogi, thin-sliced marinated beef with onions and scallions",         "vessel": "cast iron plate" },
+  { "id": "gimbap",          "name_ko": "김밥",         "dish_en": "Korean gimbap rice rolls, sliced, colorful fillings visible",                  "vessel": "white ceramic plate" },
+  { "id": "tteokbokki",      "name_ko": "떡볶이",       "dish_en": "Korean tteokbokki, chewy rice cakes in glossy red gochujang sauce",            "vessel": "shallow white bowl" },
+  { "id": "samgyetang",      "name_ko": "삼계탕",       "dish_en": "Korean samgyetang, whole young chicken ginseng soup with jujube",              "vessel": "earthenware pot (ttukbaegi)" },
+  { "id": "japchae",         "name_ko": "잡채",         "dish_en": "Korean japchae, glass noodles stir-fried with vegetables and beef",            "vessel": "wide white ceramic bowl" },
+  { "id": "sundubu-jjigae",  "name_ko": "순두부찌개",   "dish_en": "Korean sundubu-jjigae, soft tofu stew with egg, bubbling and spicy red",       "vessel": "black earthenware pot (ttukbaegi)" }
+]
