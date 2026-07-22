@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>K-Bap 이미지 메이커</title>
+<style>
+  body{font-family:sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem}
+  textarea{width:100%;height:10rem;box-sizing:border-box}
+  input,select,button{padding:.4rem}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:1rem}
+  #grid img{width:100%;border-radius:8px}
+  .err{color:#c00}
+  .callout{background:#fff8e1;border-left:4px solid #f5a623;padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+  .callout b{display:block;margin-bottom:.3rem}
+  details{margin:1rem 0}
+  details pre{background:#f5f5f5;padding:1rem;border-radius:8px;white-space:pre-wrap;font-size:.85rem}
+</style>
+<h1>K-Bap 이미지 메이커</h1>
+<div class="callout">
+  <b>⚙️ 권장 설정</b>
+  해상도 <code>1024x1024</code> (고정) · 모델 <code>gpt-image-2</code> · 품질 <code>low</code>
+</div>
+<p>OpenAI API 키 <input id="key" type="password" size="40" placeholder="sk-..."></p>
+<p>① 음식명을 한 줄에 하나씩 입력</p>
+<textarea id="names" placeholder="김치찌개&#10;비빔밥&#10;된장찌개"></textarea>
+<p>② 이미지 생성 프롬프트 — {음식명} 자리에 ①의 음식명이 들어감 (수정 가능)</p>
+<textarea id="imgprompt" style="height:16rem"></textarea>
+<p>
+  <button id="pick">저장 폴더 선택</button> <span id="dir">(미선택)</span>
+  모델 <select id="model"><option>gpt-image-2</option><option>gpt-image-1.5</option><option>gpt-image-1-mini</option></select>
+  품질 <select id="quality"><option>low</option><option>medium</option><option>high</option></select>
+  <label><input type="checkbox" id="lowres" checked> 512 축소본도 저장</label>
+  <button id="go">생성</button>
+</p>
+<p style="border-top:1px solid #ddd;padding-top:.7rem">
+  배치 API (50% 할인 · 비동기, 최대 24시간) —
+  <button id="batchGo">배치로 생성 제출</button>
+  <button id="batchCheck">배치 결과 조회</button>
+</p>
+<div id="batchStatus"></div>
+<div id="status"></div>
+<div id="sqlbox" style="display:none">
+  <p><button id="copySql">📋 SQL 복사</button> <small>korean_name으로 찾아 image_ref를 업데이트하는 쿼리</small></p>
+  <textarea id="sql" readonly style="height:8rem"></textarea>
+</div>
+<div id="grid"></div>
+<script>
+// 브라우저 단독 동작: OpenAI API 직접 호출(CORS 허용) + File System Access API로 폴더 저장.
+// API 키는 localStorage에만 저장 — 이 파일을 웹에 호스팅하지 말 것.
+const $ = id => document.getElementById(id);
+// USD per 1M tokens (2026-07 기준)
+const PRICING = {
+  'gpt-image-2':      {text_in: 5.00, image_in: 8.00, image_out: 30.00},
+  'gpt-image-1.5':    {text_in: 5.00, image_in: 8.00, image_out: 32.00},
+  'gpt-image-1-mini': {text_in: 2.00, image_in: 2.50, image_out: 8.00},
+};
+const DEFAULT_PROMPT = `{음식명}의 음식 사진. 실제 한국 식당에서 판매하는 {음식명}을 카메라로 촬영한 실사 사진처럼 표현한다.
+
+구도: 수평 기준 70~90도 사이의 하이앵글로 내려다보는 시점. {음식명}에 실제로 어울리는 그릇(뚝배기, 냄비, 접시, 대접, 컵, 잔, 병 등)에 담겨 있다. 그릇에 바짝 다가간 클로즈업 풀샷 — 그릇 전체가 잘리지 않고 프레임에 들어오되, 그릇이 화면의 85~90%를 차지할 만큼 크게 담는다. 배경 테이블은 가장자리에 살짝만 보인다. 정사각형 1:1 구도. 음식이 화면의 주인공으로 크고 먹음직스럽게 보인다.
+
+음식 표현: 그 음식의 대표적인 조리 형태와 실제 재료만 보여준다. 재료와 고명은 일정한 간격이나 대칭 없이 자연스럽게 흐트러진, 약간 불완전한 배치. 뜨거운 음식은 은은한 김, 차가운 음식은 물기 정도의 현실적인 연출. 표면은 매끄럽고 정돈된 느낌으로 — 국물의 기포는 큼직한 것 두세 개 이하로 최소화하고, 밥알·깨·소스 방울·구멍·거품 같은 작고 둥근 요소가 빽빽하게 밀집한 표현은 절대 하지 않는다(불쾌감 유발).
+
+카메라·조명: 풀프레임 DSLR, 50mm 렌즈, f/5.6 느낌. 창가에서 들어오는 부드러운 자연광이 한쪽에서 비추고, 그림자는 옅고 자연스럽다. 화이트밸런스는 중립, 색은 실물 그대로.
+
+금지: 촘촘한 구멍·기포·알갱이 무리 등 군집 패턴 금지. 과도한 채도나 인공적인 색 보정 금지. CG·3D 렌더·일러스트·그림 느낌 금지. 플라스틱 같은 인공적인 광택 금지. 모공이나 기름방울까지 보이는 극단적 접사 디테일 금지. 재료가 규칙적인 패턴으로 반복 배열되는 것 금지. 글자, 워터마크, 손, 사람 등장 금지.`;
+$('imgprompt').value = DEFAULT_PROMPT;
+const PROMPT = name => $('imgprompt').value.replace(/\{음식명\}/g, name);
+
+$('copySql').onclick = e => {
+  navigator.clipboard.writeText($('sql').value);
+  e.target.textContent = '✅ 복사됨!';
+  setTimeout(() => e.target.textContent = '📋 SQL 복사', 1500);
+};
+
+$('key').value = localStorage.getItem('openai_key') || '';
+$('key').onchange = () => localStorage.setItem('openai_key', $('key').value.trim());
+
+let dirHandle = null;
+$('pick').onclick = async () => {
+  dirHandle = await showDirectoryPicker({mode: 'readwrite'});
+  let count = 0;
+  for await (const _ of dirHandle.values()) count++;
+  // 보안 제약으로 전체 경로는 노출 불가 — 폴더명 + 파일 수로 확인
+  $('dir').innerHTML = `📁 <b>${dirHandle.name}</b> · 기존 파일 ${count}개`;
+};
+
+const sha12 = async name => {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(name));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
+};
+
+const costUsd = (model, u) => {
+  const p = PRICING[model], d = u.input_tokens_details || {};
+  return ((d.text_tokens ?? u.input_tokens) * p.text_in + (d.image_tokens ?? 0) * p.image_in
+          + u.output_tokens * p.image_out) / 1e6;
+};
+
+const save512 = async (fname, b64) => {  // 512x512 축소본 (API 최소가 1024라 캔버스 축소)
+  const img = new Image();
+  img.src = 'data:image/png;base64,' + b64;
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  c.getContext('2d').drawImage(img, 0, 0, 512, 512);
+  const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+  const fname512 = fname.replace('.png', '_512.png');
+  const w = await (await dirHandle.getFileHandle(fname512, {create: true})).createWritable();
+  await w.write(blob); await w.close();
+  return fname512;
+};
+
+$('go').onclick = async () => {
+  if (!window.showDirectoryPicker) return alert('Chrome/Edge에서 열어주세요 (폴더 저장 API 필요)');
+  const key = $('key').value.trim();
+  if (!key) return alert('API 키를 입력하세요');
+  if (!dirHandle) return alert('저장 폴더를 선택하세요');
+  const names = $('names').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!names.length) return alert('음식명을 입력하세요');
+
+  const existing = [];  // 폴더 내 기존 파일명 목록 (스킵/덮어쓰기 판단용)
+  for await (const entry of dirHandle.values()) existing.push(entry.name);
+
+  $('go').disabled = true;
+  window.onbeforeunload = () => '';  // 작업 중 새로고침/닫기 경고
+  $('grid').innerHTML = '';
+  let done = 0, cost = 0, tokIn = 0, tokOut = 0;
+  const USD_KRW = 1500;  // 고정 환율
+  const rows = [];  // SQL 생성용 {name, fname} — 스킵 포함
+  for (const name of names) {
+    $('status').textContent = `생성 중... ${done}/${names.length} (${name})`;
+    try {
+      const hash = await sha12(name);
+      const previous = existing.filter(f => f.startsWith(hash + '_'));  // 새 이미지 저장 후 정리용
+      const r = await fetch('https://api.openai.com/v1/images/generations', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', Authorization: `Bearer ${key}`},
+        body: JSON.stringify({model: $('model').value, prompt: PROMPT(name), n: 1,
+                              size: '1024x1024', quality: $('quality').value, output_format: 'png'}),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error?.message || r.status);
+
+      const bytes = Uint8Array.from(atob(d.data[0].b64_json), c => c.charCodeAt(0));
+      const fname = `${hash}_${crypto.randomUUID().replaceAll('-', '').slice(0, 16)}.png`;
+      const w = await (await dirHandle.getFileHandle(fname, {create: true})).createWritable();
+      await w.write(bytes); await w.close();
+      for (const old of previous) await dirHandle.removeEntry(old);  // 같은 음식의 이전 파일 정리
+      existing.push(fname);
+
+      if ($('lowres').checked) existing.push(await save512(fname, d.data[0].b64_json));
+
+      const usd = costUsd($('model').value, d.usage);
+      cost += usd;
+      tokIn += d.usage.input_tokens; tokOut += d.usage.output_tokens;
+      rows.push({name, fname});
+      $('grid').insertAdjacentHTML('beforeend',
+        `<figure><img src="data:image/png;base64,${d.data[0].b64_json}">` +
+        `<figcaption>${name}<br><small>${fname} · 입력 ${d.usage.input_tokens} / 출력 ${d.usage.output_tokens} 토큰 · $${usd.toFixed(4)}</small></figcaption></figure>`);
+    } catch (e) {
+      $('grid').insertAdjacentHTML('beforeend', `<figure class="err">${name}: ${e.message}</figure>`);
+    }
+    done++;
+  }
+  $('status').textContent = `완료 ${done}/${names.length} · 입력 ${tokIn.toLocaleString()} / 출력 ${tokOut.toLocaleString()} 토큰 · ` +
+    `총 $${cost.toFixed(4)} ≈ ₩${Math.round(cost * USD_KRW).toLocaleString()}`;
+  window.onbeforeunload = null;
+  if (rows.length) {
+    const esc = s => s.replaceAll("'", "''");
+    $('sql').value = rows.map(r =>
+      `UPDATE food SET image_ref = 'images/menus/${r.fname}', updated_at = NOW(6) WHERE korean_name = '${esc(r.name)}';`
+    ).join('\n');
+    $('sqlbox').style.display = '';
+  }
+  $('go').disabled = false;
+};
+
+// ── 배치 API: 동기 대비 50% 할인, 비동기(최대 24시간). 미수령 배치 목록을 localStorage로 추적 ──
+const BATCH_KEY = 'kbap_batches';
+const loadBatches = () => JSON.parse(localStorage.getItem(BATCH_KEY) || '[]');
+const saveBatches = list => localStorage.setItem(BATCH_KEY, JSON.stringify(list));
+
+$('batchGo').onclick = async () => {
+  const key = $('key').value.trim();
+  if (!key) return alert('API 키를 입력하세요');
+  const names = $('names').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!names.length) return alert('음식명을 입력하세요');
+  $('batchGo').disabled = true;
+  $('batchStatus').textContent = '배치 제출 중...';
+  try {
+    const map = {};  // custom_id(해시) → 음식명 (결과 매칭용)
+    const lines = [];
+    for (const name of names) {
+      const hash = await sha12(name);
+      map[hash] = name;
+      lines.push(JSON.stringify({custom_id: hash, method: 'POST', url: '/v1/images/generations',
+        body: {model: $('model').value, prompt: PROMPT(name), n: 1, size: '1024x1024',
+               quality: $('quality').value, output_format: 'png'}}));
+    }
+    const fd = new FormData();
+    fd.append('purpose', 'batch');
+    fd.append('file', new File([lines.join('\n')], 'batch.jsonl'));
+    const up = await (await fetch('https://api.openai.com/v1/files', {
+      method: 'POST', headers: {Authorization: `Bearer ${key}`}, body: fd})).json();
+    if (up.error) throw new Error(up.error.message);
+    const b = await (await fetch('https://api.openai.com/v1/batches', {
+      method: 'POST', headers: {'Content-Type': 'application/json', Authorization: `Bearer ${key}`},
+      body: JSON.stringify({input_file_id: up.id, endpoint: '/v1/images/generations',
+                            completion_window: '24h'})})).json();
+    if (b.error) throw new Error(b.error.message);
+    const list = loadBatches();
+    list.push({id: b.id, map, model: $('model').value, count: names.length});
+    saveBatches(list);
+    $('batchStatus').textContent =
+      `✅ 배치 제출됨: ${names.length}건 (${b.id}) · 대기 중인 배치 ${list.length}개 — "배치 결과 조회"로 확인하세요`;
+  } catch (e) {
+    $('batchStatus').textContent = '❌ 배치 제출 실패: ' + e.message;
+  }
+  $('batchGo').disabled = false;
+};
+
+const checkBatches = async auto => {
+  const key = $('key').value.trim();
+  if (!key) return auto || alert('API 키를 입력하세요');
+  const list = loadBatches();
+  if (!list.length) return auto || alert('대기 중인 배치가 없습니다');
+  const auth = {Authorization: `Bearer ${key}`};
+  const remain = [], notes = [];
+  let cost = 0, ok = 0, gridCleared = false;
+  for (const saved of list) {
+    const b = await (await fetch(`https://api.openai.com/v1/batches/${saved.id}`, {headers: auth})).json();
+    if (b.error) { notes.push(`❌ ${saved.id}: ${b.error.message}`); remain.push(saved); continue; }
+    const c = b.request_counts || {};
+    if (['failed', 'expired', 'cancelled'].includes(b.status)) {
+      notes.push(`❌ ${saved.id}: ${b.status} (완료 ${c.completed ?? 0}/${saved.count})`);
+      continue;  // 회수 불가 — 목록에서 제거
+    }
+    if (b.status !== 'completed') {
+      notes.push(`⏳ ${saved.id}: ${b.status} · ${c.completed ?? 0}/${c.total ?? saved.count}`);
+      remain.push(saved); continue;
+    }
+    if (!dirHandle) { notes.push(`✅ ${saved.id}: 완료 — 저장 폴더 선택 후 다시 조회`); remain.push(saved); continue; }
+    const text = await (await fetch(`https://api.openai.com/v1/files/${b.output_file_id}/content`,
+      {headers: auth})).text();
+    const existing = [];
+    for await (const entry of dirHandle.values()) existing.push(entry.name);
+    if (!gridCleared) { $('grid').innerHTML = ''; gridCleared = true; }
+    for (const line of text.trim().split('\n')) {
+      const row = JSON.parse(line);
+      const name = saved.map[row.custom_id] || row.custom_id;
+      const body = row.response?.body;
+      const b64 = body?.data?.[0]?.b64_json;
+      if (!b64) {
+        $('grid').insertAdjacentHTML('beforeend',
+          `<figure class="err">${name}: ${body?.error?.message || row.error?.message || '실패'}</figure>`);
+        continue;
+      }
+      const bytes = Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
+      const fname = `${row.custom_id}_${crypto.randomUUID().replaceAll('-', '').slice(0, 16)}.png`;
+      for (const old of existing.filter(f => f.startsWith(row.custom_id + '_')))
+        await dirHandle.removeEntry(old).catch(() => {});
+      const w = await (await dirHandle.getFileHandle(fname, {create: true})).createWritable();
+      await w.write(bytes); await w.close();
+      if ($('lowres').checked) await save512(fname, b64);
+      const usd = costUsd(saved.model, body.usage) / 2;  // 배치 50% 할인가
+      cost += usd; ok++;
+      $('grid').insertAdjacentHTML('beforeend',
+        `<figure><img src="data:image/png;base64,${b64}">` +
+        `<figcaption>${name}<br><small>${fname} · $${usd.toFixed(4)} (배치가)</small></figcaption></figure>`);
+    }
+  }
+  saveBatches(remain);
+  if (ok) notes.push(`✅ 수령 완료 ${ok}건 · 배치 비용 $${cost.toFixed(4)} — 동기였다면 $${(cost * 2).toFixed(4)} (절감 $${cost.toFixed(4)})`);
+  if (remain.length) notes.push(`(대기 ${remain.length}개 — 10초마다 자동 재조회)`);
+  $('batchStatus').innerHTML = notes.join('<br>') || '변동 없음';
+};
+$('batchCheck').onclick = () => checkBatches(false);
+
+let batchPolling = false;  // 결과 다운로드가 10초를 넘겨도 중복 실행 방지
+setInterval(async () => {
+  if (batchPolling || !loadBatches().length || !$('key').value.trim()) return;
+  batchPolling = true;
+  try { await checkBatches(true); } catch {} finally { batchPolling = false; }
+}, 10000);
+</script>
