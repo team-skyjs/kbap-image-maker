@@ -28,10 +28,16 @@ from pathlib import Path
 from openai import OpenAI
 
 PROMPT_TEMPLATE = (
-    "Hyper-realistic top-down (90-degree overhead) close-up food photography of {dish_en} "
-    "in a {vessel}, the dish fills the entire frame, only a thin rim of neutral table visible, "
-    "soft even daylight, vibrant fresh ingredients, ultra-detailed, appetizing, 1:1, "
-    "no text, no hands"
+    "Natural food photograph of {dish_en} in a {vessel}, "
+    "as if casually taken by a person with a real camera, "
+    "high angle of about 70 degrees, the dish centered and nearly filling the square frame "
+    "on a clean table, soft natural light, shallow depth of field with a softly blurred "
+    "background, warm appetizing colors. Looks like a genuine photo, but avoid extreme "
+    "close-up detail — no macro texture emphasis, no wet slimy sheen, no stringy or fibrous "
+    "detail that could look unappetizing. Not an illustration or 3D render. "
+    "1:1, no text, no watermark, no hands, no people. "
+    "If {dish_en} is a beverage or alcohol, show only the drink served in its {vessel}, "
+    "nothing else in the frame — no food"
 )
 
 # USD per 1M tokens — https://developers.openai.com/api/docs/pricing (2026-07 기준)
